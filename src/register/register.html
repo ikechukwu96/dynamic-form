@@ -1,0 +1,91 @@
+<div class="registration-container">
+  <h2>Gym Registration Form</h2>
+
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+
+    <!-- First Name -->
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input id="firstName" type="text" formControlName="firstName" />
+      <span class="error" *ngIf="f['firstName'].touched && f['firstName'].invalid">
+        <span *ngIf="f['firstName'].errors?.['required']">First name is required.</span>
+        <span *ngIf="f['firstName'].errors?.['minlength']">Min 2 characters.</span>
+      </span>
+    </div>
+
+    <!-- Last Name -->
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input id="lastName" type="text" formControlName="lastName" />
+      <span class="error" *ngIf="f['lastName'].touched && f['lastName'].invalid">
+        <span *ngIf="f['lastName'].errors?.['required']">Last name is required.</span>
+        <span *ngIf="f['lastName'].errors?.['minlength']">Min 2 characters.</span>
+      </span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <span class="error" *ngIf="f['email'].touched && f['email'].invalid">
+        <span *ngIf="f['email'].errors?.['required']">Email is required.</span>
+        <span *ngIf="f['email'].errors?.['email']">Enter a valid email.</span>
+      </span>
+    </div>
+
+    <!-- Age -->
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input id="age" type="number" formControlName="age" />
+      <span class="error" *ngIf="f['age'].touched && f['age'].invalid">
+        <span *ngIf="f['age'].errors?.['required']">Age is required.</span>
+        <span *ngIf="f['min'].errors?.['min']">Must be at least 1.</span>
+        <span *ngIf="f['age'].errors?.['max']">Please enter a valid age.</span>
+      </span>
+    </div>
+
+    <!-- Plan -->
+    <div class="form-group">
+      <label for="plan">Plan</label>
+      <select id="plan" formControlName="plan">
+        <option value="">Select a Plan</option>
+        <option *ngFor="let p of plans" [value]="p">{{ p }}</option>
+      </select>
+      <span class="error" *ngIf="f['plan'].touched && f['plan'].invalid">
+        <span *ngIf="f['plan'].errors?.['required']">Please choose a plan.</span>
+      </span>
+    </div>
+
+    <!-- Agree to Terms -->
+    <div class="form-group form-checkbox">
+      <input id="terms" type="checkbox" formControlName="agree" />
+      <label for="terms">I agree to the terms and conditions</label>
+      <span class="error" *ngIf="f['agree'].touched && f['agree'].invalid">
+        <span *ngIf="f['agree'].errors?.['required']">You must agree first.</span>
+      </span>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" [disabled]="registrationForm.invalid">
+      Register
+    </button>
+  </form>
+
+  <!-- Bootstrap Modal (Angular controlled)  -->
+  <div class="modal fade show" tabindex="-1" [ngStyle]="{'display': showModal ? 'block' : 'none'}" style="background: rgba(0,0,0,0.3);" *ngIf="showModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Account Status</h5>
+        </div>
+        <div class="modal-body">
+          <p>Account created successfully.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()" >Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+  

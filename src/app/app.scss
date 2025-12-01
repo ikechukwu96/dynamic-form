@@ -1,0 +1,20 @@
+.main-nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px 0;
+  background: #f8f9fa;
+
+  a {
+    text-decoration: none;
+    font-weight: 500;
+    color: #375a90;
+    padding: 6px 12px;
+    border-radius: 4px;
+    &.active, &:hover {
+      background: #007bff;
+      color: #fff;
+      cursor: pointer;
+    }
+  }
+}

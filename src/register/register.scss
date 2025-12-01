@@ -1,0 +1,74 @@
+.registration-container {
+  max-width: 410px;
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px 24px 24px 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+}
+
+h2 {
+  color: #007bff;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #22223b;
+  }
+
+  input, select {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    transition: border 0.17s;
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+  }
+}
+
+.form-checkbox {
+  flex-direction: row;
+  align-items: center;
+  input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  background: #007bff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .14s;
+  margin-top: 12px;
+  &:disabled {
+    background: #c0d2eb;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+
